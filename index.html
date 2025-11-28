@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz — MySQL procédural & Optimisation (présentation)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="quiz-container">
+      <h1 class="quiz-title">
+        Quiz —MySQL procédural & Optimisation
+      </h1>
+
+      <!-- Sélection de mode -->
+      <div id="mode-select">
+        <div class="section-title">
+          Choisissez votre parcours : <strong>Théorie</strong> (concepts,
+          définitions, structures) ou <strong>Pratique</strong> (cas réels,
+          réglages, optimisation).
+        </div>
+        <div class="mode-grid">
+          <div class="mode-card">
+            <h3>Mode Théorie</h3>
+            <p>
+              15 questions sur les notions clés : procédures/fonctions,
+              transactions, handlers, curseurs, triggers, etc.
+            </p>
+            <button class="mode-btn" onclick="startMode('theory')">
+              Commencer la Théorie
+            </button>
+          </div>
+          <div class="mode-card">
+            <h3>Mode Pratique</h3>
+            <p>
+              10 questions orientées usages : optimisation des requêtes,
+              indexation, InnoDB, EXPLAIN, requêtes préparées, etc.
+            </p>
+            <button class="mode-btn" onclick="startMode('practice')">
+              Commencer la Pratique
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div id="quiz" class="hidden">
+        <div class="progress-container">
+          <div class="progress">
+            <span id="mode-label">Mode: —</span> • Question
+            <span id="current-question">1</span>/<span id="total-questions">10</span>
+          </div>
+          <div id="timer" class="timer">25s</div>
+        </div>
+        <div id="question-container"></div>
+        <button id="next-btn" class="quiz-btn" disabled>Suivant</button>
+      </div>
+
+      <!-- Résultat -->
+      <div id="result" class="hidden">
+        <h2>
+          Votre score : <span id="score">0</span>/<span id="max-score">10</span>
+        </h2>
+        <p id="result-message"></p>
+        <button class="restart-btn" onclick="goHome()">
+          Retour au choix des modes
+        </button>
+        <button
+          class="restart-btn"
+          style="margin-left: 0.5rem"
+          onclick="restartQuiz()"
+        >
+          Recommencer le même mode
+        </button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
